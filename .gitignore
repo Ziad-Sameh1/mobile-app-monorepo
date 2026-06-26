@@ -1,0 +1,26 @@
+# ---- Node / TypeScript (backend) ----
+node_modules/
+dist/
+build/
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# ---- Swift / Xcode (app) ----
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.build/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+Package.resolved
+
+# ---- Generated code ----
+app/Generated/
+backend/src/generated/
+
+# ---- Editors ----
+.vscode/
+.idea/
