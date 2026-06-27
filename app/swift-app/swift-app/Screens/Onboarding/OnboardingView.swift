@@ -46,7 +46,7 @@ struct OnboardingView: View {
                     .padding(.bottom, 0)
                 }
 
-                // Step content — GeometryReader gives Spacers real height so Welcome/Loading can center
+                // Step content pinned to top for consistent onboarding layout
                 GeometryReader { geo in
                     ScrollView(showsIndicators: false) {
                         Group {
@@ -69,7 +69,7 @@ struct OnboardingView: View {
                         .padding(.horizontal, 20)
                         .padding(.top, ob.showHeader ? 20 : 0)
                         .padding(.bottom, 120)
-                        .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .leading)
+                        .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .topLeading)
                     }
                 }
 

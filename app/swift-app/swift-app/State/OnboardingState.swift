@@ -31,13 +31,17 @@ class OnboardingState: ObservableObject {
     func advance() {
         guard step < 8 else { return }
         let next = step + 1
-        step = next
+        withAnimation(.easeInOut(duration: 0.25)) {
+            step = next
+        }
         if next == 7 {
             loaderTask?.cancel()
             loaderTask = Task {
                 try? await Task.sleep(nanoseconds: 2_300_000_000)
                 if !Task.isCancelled {
-                    step = 8
+                    withAnimation(.easeInOut(duration: 0.35)) {
+                        step = 8
+                    }
                 }
             }
         }
@@ -45,7 +49,9 @@ class OnboardingState: ObservableObject {
 
     func back() {
         guard step > 1 else { return }
-        step = (step == 8) ? 6 : step - 1
+        withAnimation(.easeInOut(duration: 0.25)) {
+            step = (step == 8) ? 6 : step - 1
+        }
     }
 
     func setBeginner(_ on: Bool) {

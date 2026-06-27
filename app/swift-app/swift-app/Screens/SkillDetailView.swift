@@ -17,8 +17,11 @@ struct SkillDetailView: View {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 0) {
                     heroSection
-                    detailContent.padding(20)
-                    Spacer(minLength: 120)
+                    VStack(alignment: .leading, spacing: 0) {
+                        detailContent
+                    }
+                    .padding(20)
+                    Spacer(minLength: 170)
                 }
             }
 
@@ -98,7 +101,7 @@ struct SkillDetailView: View {
 
         Text(skill.description)
             .font(ESFont.sans(14.5)).foregroundColor(ESColor.mutedText).lineSpacing(4)
-            .padding(.bottom, 18)
+            .padding(.bottom, 16)
 
         if skill.mode == .path {
             pathDetail
@@ -111,71 +114,72 @@ struct SkillDetailView: View {
 
     @ViewBuilder
     private var pathDetail: some View {
-        // Progress bar
-        VStack(alignment: .leading, spacing: 9) {
-            HStack(alignment: .lastTextBaseline) {
-                Text("Skill progress").font(ESFont.sans(13, weight: .semibold)).foregroundColor(ESColor.ink)
-                Spacer()
-                Text("\(cleared)/\(skill.totalSubExercises)")
-                    .font(ESFont.mono(13, weight: .semibold)).foregroundColor(ESColor.ink)
-            }
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 5).fill(ESColor.inputBg).frame(height: 9)
-                    RoundedRectangle(cornerRadius: 5)
-                        .fill(LinearGradient(colors: [ESColor.accentLight, ESColor.accent], startPoint: .leading, endPoint: .trailing))
-                        .frame(width: geo.size.width * Double(cleared) / Double(max(skill.totalSubExercises, 1)), height: 9)
-                        .animation(.spring(response: 0.8), value: cleared)
-                }
-            }
-            .frame(height: 9)
-        }
-        .padding(16)
-        .background(Color.white)
-        .clipShape(RoundedRectangle(cornerRadius: 18))
-        .overlay(RoundedRectangle(cornerRadius: 18).stroke(ESColor.border, lineWidth: 1))
-
-        Text("Sub-exercises")
-            .font(ESFont.sans(12, weight: .bold)).foregroundColor(ESColor.muted)
-            .kerning(0.8).textCase(.uppercase)
-
-        VStack(spacing: 10) {
-            ForEach(Array(skill.subExercises.enumerated()), id: \.element.id) { i, sub in
-                let done = isHandstand && i < cleared
-                HStack(spacing: 13) {
-                    // Badge
-                    ZStack {
-                        Circle()
-                            .fill(done ? ESColor.greenLight : ESColor.surfaceMuted)
-                            .frame(width: 28, height: 28)
-                        Text(done ? "✓" : "\(i + 1)")
-                            .font(ESFont.mono(12, weight: .bold))
-                            .foregroundColor(done ? ESColor.green : ESColor.muted)
-                    }
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(sub.name).font(ESFont.sans(14.5, weight: .semibold)).foregroundColor(ESColor.ink)
-                        Text("Target \(sub.target)").font(ESFont.sans(12)).foregroundColor(ESColor.mutedText)
-                    }
+        VStack(alignment: .leading, spacing: 14) {
+            // Progress bar
+            VStack(alignment: .leading, spacing: 9) {
+                HStack(alignment: .lastTextBaseline) {
+                    Text("Skill progress").font(ESFont.sans(13, weight: .semibold)).foregroundColor(ESColor.ink)
                     Spacer()
-                    VStack(alignment: .trailing, spacing: 1) {
-                        Text(sub.best)
-                            .font(ESFont.mono(13, weight: .semibold))
-                            .foregroundColor(done ? ESColor.green : ESColor.ink)
-                        Text("best").font(ESFont.sans(10)).foregroundColor(ESColor.muted)
+                    Text("\(cleared)/\(skill.totalSubExercises)")
+                        .font(ESFont.mono(13, weight: .semibold)).foregroundColor(ESColor.ink)
+                }
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        RoundedRectangle(cornerRadius: 5).fill(ESColor.inputBg).frame(height: 9)
+                        RoundedRectangle(cornerRadius: 5)
+                            .fill(LinearGradient(colors: [ESColor.accentLight, ESColor.accent], startPoint: .leading, endPoint: .trailing))
+                            .frame(width: geo.size.width * Double(cleared) / Double(max(skill.totalSubExercises, 1)), height: 9)
+                            .animation(.spring(response: 0.8), value: cleared)
                     }
                 }
-                .padding(.horizontal, 15).padding(.vertical, 13)
-                .background(done ? Color.white : ESColor.surfaceTinted)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
-                .overlay(RoundedRectangle(cornerRadius: 16).stroke(done ? ESColor.border : Color(hex: "EADFC8"), lineWidth: 1))
+                .frame(height: 9)
             }
-        }
-        .padding(.bottom, 22)
+            .padding(16)
+            .background(Color.white)
+            .clipShape(RoundedRectangle(cornerRadius: 18))
+            .overlay(RoundedRectangle(cornerRadius: 18).stroke(ESColor.border, lineWidth: 1))
 
-        if let prereq = skill.prerequisiteNote {
-            HStack(spacing: 8) {
-                Image(systemName: "checkmark").font(.system(size: 12, weight: .bold)).foregroundColor(ESColor.green)
-                Text(prereq).font(ESFont.sans(12.5)).foregroundColor(ESColor.mutedText)
+            Text("Sub-exercises")
+                .font(ESFont.sans(12, weight: .bold)).foregroundColor(ESColor.muted)
+                .kerning(0.8).textCase(.uppercase)
+
+            VStack(spacing: 10) {
+                ForEach(Array(skill.subExercises.enumerated()), id: \.element.id) { i, sub in
+                    let done = isHandstand && i < cleared
+                    HStack(spacing: 13) {
+                        // Badge
+                        ZStack {
+                            Circle()
+                                .fill(done ? ESColor.greenLight : ESColor.surfaceMuted)
+                                .frame(width: 28, height: 28)
+                            Text(done ? "✓" : "\(i + 1)")
+                                .font(ESFont.mono(12, weight: .bold))
+                                .foregroundColor(done ? ESColor.green : ESColor.muted)
+                        }
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(sub.name).font(ESFont.sans(14.5, weight: .semibold)).foregroundColor(ESColor.ink)
+                            Text("Target \(sub.target)").font(ESFont.sans(12)).foregroundColor(ESColor.mutedText)
+                        }
+                        Spacer()
+                        VStack(alignment: .trailing, spacing: 1) {
+                            Text(sub.best)
+                                .font(ESFont.mono(13, weight: .semibold))
+                                .foregroundColor(done ? ESColor.green : ESColor.ink)
+                            Text("best").font(ESFont.sans(10)).foregroundColor(ESColor.muted)
+                        }
+                    }
+                    .padding(.horizontal, 15).padding(.vertical, 13)
+                    .background(done ? Color.white : ESColor.surfaceTinted)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    .overlay(RoundedRectangle(cornerRadius: 16).stroke(done ? ESColor.border : Color(hex: "EADFC8"), lineWidth: 1))
+                }
+            }
+
+            if let prereq = skill.prerequisiteNote {
+                HStack(spacing: 8) {
+                    Image(systemName: "checkmark").font(.system(size: 12, weight: .bold)).foregroundColor(ESColor.green)
+                    Text(prereq).font(ESFont.sans(12.5)).foregroundColor(ESColor.mutedText)
+                }
             }
         }
     }

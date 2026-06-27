@@ -5,8 +5,6 @@ struct LoadingStepView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Spacer()
-
             Text("▸ THE SYSTEM")
                 .font(ESFont.mono(11, weight: .semibold))
                 .foregroundColor(ESColor.blue)
@@ -39,10 +37,11 @@ struct LoadingStepView: View {
             Text("Mapping your stats & recommended paths")
                 .font(ESFont.sans(12.5))
                 .foregroundColor(ESColor.muted)
-
-            Spacer()
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .padding(.top, 84)
         .onAppear {
+            barWidth = 0
             barWidth = 1.0
         }
     }
