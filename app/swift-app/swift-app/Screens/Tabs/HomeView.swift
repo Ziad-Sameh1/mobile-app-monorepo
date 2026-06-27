@@ -45,7 +45,7 @@ struct HomeView: View {
                 advancedGrid
             }
             .padding(.horizontal, 20)
-            .padding(.top, 62)
+            .padding(.top, 28)
             .padding(.bottom, 120)
         }
         .background(ESColor.background)

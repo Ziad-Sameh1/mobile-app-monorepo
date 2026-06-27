@@ -42,6 +42,8 @@ struct MainAppView: View {
                 VStack {
                     Spacer()
                     ESTabBar()
+                        .padding(.horizontal, 12)
+                        .padding(.bottom, 6)
                 }
             }
 

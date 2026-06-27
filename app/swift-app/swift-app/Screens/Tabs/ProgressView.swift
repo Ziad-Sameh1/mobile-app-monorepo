@@ -15,7 +15,7 @@ struct ProgressView: View {
                 .tracking(-0.6)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 20)
-                .padding(.top, 62)
+                .padding(.top, 28)
                 .padding(.bottom, 14)
                 .background(ESColor.background)
 
